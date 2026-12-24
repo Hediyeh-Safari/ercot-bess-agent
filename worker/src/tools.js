@@ -1,7 +1,8 @@
 import { betaTool } from "@anthropic-ai/sdk/helpers/beta/json-schema";
 import results from "../../site/data/results.json";
 
-const { runs, ancillary, ...about } = results;
+const { runs: all, ancillary, markets, ...about } = results;
+const runs = all.filter((r) => r.efficiency === undefined && r.wear_cost === undefined);
 const list = (items) => ({ type: "array", items, minItems: 1 });
 const object = (properties, required = Object.keys(properties)) =>
   ({ type: "object", properties, required, additionalProperties: false });
@@ -23,7 +24,7 @@ export function makeTools(planUrl) {
   return [
     betaTool({
       name: "backtest_results",
-      description: "Backtested energy revenue. Returns one row per hub, year, battery length and strategy: revenue and net ($/kW-month), cycles per day, and for spike_aware also monthly revenue, the three best days and the share earned on the best 5% of days. Ask only for the rows you need. Lengths 1.8, 1.6, 1.4 and 1.2 are a 2-hour battery with 90, 80, 70 and 60% of its energy left, for spike_aware only.",
+      description: "Backtested energy revenue. Returns one row per hub, year, battery length and strategy: revenue and net ($/kW-month), cycles per day, and for spike_aware also monthly revenue, best and worst days, loss days, typical day, weekday against weekend, and the share of charging and sales by hour of the day. Ask only for the rows you need. Lengths 1.8, 1.6, 1.4 and 1.2 are a 2-hour battery with 90, 80, 70 and 60% of its energy left, for spike_aware only.",
       inputSchema: object({
         hubs: list({ type: "string", enum: about.hubs }),
         years: list({ type: "integer", enum: about.years }),
@@ -32,6 +33,14 @@ export function makeTools(planUrl) {
       }),
       run: (q) => JSON.stringify(runs.filter((r) => q.hubs.includes(r.hub) && q.years.includes(r.year)
         && q.hours.includes(r.hours) && q.strategies.includes(r.strategy))),
+    }),
+    betaTool({
+      name: "market_prices",
+      description: "Price facts for hubs and years, $/MWh: day-ahead and real-time averages, highest real-time price and when, share of time below zero, hours above $100, average gap between the 2 most expensive and 2 cheapest hours of a day, and average real-time price by hour of the day and by month.",
+      inputSchema: object({
+        hubs: list({ type: "string", enum: about.hubs }), years: list({ type: "integer", enum: about.years }),
+      }),
+      run: (q) => JSON.stringify(markets.filter((m) => q.hubs.includes(m.hub) && q.years.includes(m.year))),
     }),
     betaTool({
       name: "ancillary_prices",

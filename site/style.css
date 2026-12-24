@@ -27,12 +27,15 @@ button { cursor: pointer; }
 
 .tool { background: var(--plane); }
 .controls { display: grid; grid-template-columns: repeat(3, minmax(0, 220px)); gap: 14px; margin-bottom: 20px; }
+#groups { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+#groups button { padding: 8px 16px; }
+#groups button[aria-pressed=true] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .work { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 24px; align-items: stretch; }
 nav { display: grid; gap: 6px; align-content: start; }
 nav button { text-align: start; background: transparent; border-color: transparent; padding: 9px 12px; line-height: 1.3; }
 nav button:hover { background: var(--bg); }
 nav button[aria-pressed=true] { background: var(--mark); color: #161616; font-weight: 600; }
-#answer { background: var(--bg); padding: clamp(18px, 2.6vw, 34px); min-height: 500px; }
+#answer { background: var(--bg); padding: clamp(18px, 2.6vw, 34px); min-height: 520px; }
 #note { color: var(--soft); font-size: 15px; margin: 18px 0 0; }
 #inputs { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 14px; }
 #inputs:empty { display: none; }
@@ -41,6 +44,9 @@ nav button[aria-pressed=true] { background: var(--mark); color: #161616; font-we
 .bars { display: grid; gap: 9px; margin-top: 18px; }
 .bar { display: grid; grid-template-columns: minmax(96px, 190px) minmax(0, 1fr) 74px; gap: 12px; align-items: center; font-size: 16px; }
 .bar i { display: block; height: 22px; background: var(--rest); border-radius: 0 4px 4px 0; min-width: 2px; }
+.tight { gap: 4px; }
+.tight .bar { font-size: 14px; }
+.tight .bar i { height: 13px; }
 .bar.on i { background: var(--bar); }
 .bar.on span { font-weight: 600; }
 .bar b { font-weight: 500; font-variant-numeric: tabular-nums; }

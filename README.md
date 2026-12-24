@@ -17,7 +17,7 @@ Revenue is calculated by tested tools, not by the language model.
 
 | | Ready questions | AI chat |
 |---|---|---|
-| How | Click one of 10 questions | Type in your own words |
+| How | Click one of 50 questions in 8 topics | Type in your own words |
 | Limit | None | 3 per visitor, more with an access code from [Hediyeh](https://github.com/Hediyeh-Safari) |
 | Uses AI | No | Yes |
 
@@ -82,6 +82,9 @@ bess-agent ask "Compare HB_WEST and HB_HOUSTON for a 4-hour battery in 2026"
 ## How it is checked
 
 - The upper limit matches an independent linear program within 0.1% on a week of real prices.
+- [`scripts/check_against_ercot.py`](scripts/check_against_ercot.py) compares the prices with two other
+  ERCOT reports. On 23 December 2026 all 4,740 compared prices were identical.
+- All 50 page answers are tested for every hub, year and battery length.
 - Tests change future prices and confirm that earlier decisions stay the same.
 - Energy balance, power and storage limits hold for every strategy.
 - The chat server is tested against a stand-in for the model: three questions pass, the fourth is

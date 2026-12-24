@@ -11,7 +11,7 @@
 <body>
 <header class="band">
   <h1>What would a battery earn in Texas?</h1>
-  <p>Pick a battery and a question. Every answer is a backtest on real ERCOT prices, up to <span id="last-day">19 December 2026</span>.</p>
+  <p>Pick a battery, then choose from 50 questions. Every answer is a backtest on real ERCOT prices, up to <span id="last-day">19 December 2026</span>.</p>
 </header>
 
 <main>
@@ -21,6 +21,7 @@
     <label>Year <select id="year"></select></label>
     <label>Battery length <select id="hours"></select></label>
   </div>
+  <div id="groups" role="group" aria-label="Topics"></div>
   <div class="work">
     <nav id="questions" aria-label="Questions"></nav>
     <article id="answer" aria-live="polite">
@@ -71,6 +72,6 @@
   <p>Built by Hediyeh Safari. <a href="https://github.com/Hediyeh-Safari/ercot-bess-agent">Code and method</a>. Prices: ERCOT public reports. This site is not affiliated with ERCOT. Chat questions are sent to Anthropic to be answered, so leave out private information.</p>
 </footer>
 <script src="config.js"></script>
-<script src="app.js"></script>
+<script type="module" src="app.js"></script>
 </body>
 </html>
