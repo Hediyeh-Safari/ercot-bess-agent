@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ercot-bess-agent"
+version = "0.1.0"
+description = "An agent that answers battery revenue questions with backtests on public ERCOT prices"
+requires-python = ">=3.10"
+dependencies = ["pandas>=2", "numpy", "numba", "pyarrow", "python-calamine", "mcp>=2"]
+
+[project.optional-dependencies]
+dev = ["pytest", "scipy"]
+api = ["anthropic"]
+plot = ["matplotlib"]
+
+[project.scripts]
+bess-agent = "bessagent.cli:main"
+bess-agent-mcp = "bessagent.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

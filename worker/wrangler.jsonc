@@ -1,0 +1,15 @@
+{
+  "name": "ercot-bess-agent-chat",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    "SITE": "https://hediyeh-safari.github.io",
+    "PLAN_URL": "https://hediyeh-safari.github.io/ercot-bess-agent/data/plan.json",
+    "MODEL": "claude-opus-5-6",
+    "FREE_QUESTIONS": 3,
+    "MONTHLY_QUESTIONS": 100
+  },
+  "durable_objects": { "bindings": [{ "name": "LIMITER", "class_name": "Limiter" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Limiter"] }]
+}

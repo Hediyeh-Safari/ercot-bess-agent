@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ERCOT battery agent</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ask what a grid battery would have earned in Texas. Answers come from backtests on real ERCOT prices.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band">
+  <h1>What would a battery earn in Texas?</h1>
+  <p>Pick a battery and a question. Every answer is a backtest on real ERCOT prices, up to <span id="last-day">19 December 2026</span>.</p>
+</header>
+
+<main>
+<section class="band tool" aria-label="Battery questions">
+  <div class="controls">
+    <label>Trading hub <select id="hub"></select></label>
+    <label>Year <select id="year"></select></label>
+    <label>Battery length <select id="hours"></select></label>
+  </div>
+  <div class="work">
+    <nav id="questions" aria-label="Questions"></nav>
+    <article id="answer" aria-live="polite">
+      <h2 id="headline"></h2>
+      <p id="detail"></p>
+      <div id="inputs"></div>
+      <div id="chart"></div>
+      <p id="note"></p>
+    </article>
+  </div>
+</section>
+
+<section class="band chat" id="chat">
+  <div>
+    <h2>Ask in your own words</h2>
+    <p>An AI agent reads your question, picks the right data and explains the result. You get <strong>3 AI questions</strong>. The questions above are free and unlimited.</p>
+    <p>Need more? <a id="contact">Contact Hediyeh</a> and ask for an access code.</p>
+  </div>
+  <form id="ask">
+    <label for="question">Your question</label>
+    <textarea id="question" rows="3" maxlength="400" placeholder="Is a 4-hour battery at HB_WEST worth more than two 2-hour ones?"></textarea>
+    <div class="row">
+      <label class="code">Access code (optional) <input id="code" autocomplete="off" maxlength="64"></label>
+      <button id="send">Ask the agent</button>
+    </div>
+    <p id="status" role="status"></p>
+    <div id="reply" aria-live="polite"></div>
+  </form>
+</section>
+
+<section class="band how">
+  <h2>How the agent works</h2>
+  <ol>
+    <li><strong>It reads the question.</strong> A language model decides which hub, year and battery you mean.</li>
+    <li><strong>It calls a tool.</strong> The tool returns results from a tested Python backtest. The model is told never to make up a number.</li>
+    <li><strong>It explains.</strong> The answer names the assumptions and what is missing.</li>
+  </ol>
+  <h2>What to keep in mind</h2>
+  <ul>
+    <li>Revenue is energy only, before battery wear, for a 100 MW battery with 85% round-trip efficiency.</li>
+    <li>Prices are for trading hubs. A real project earns the price at its own grid connection.</li>
+    <li>The battery is always available here, so real revenue would be lower.</li>
+    <li>These are past results, not a forecast or investment advice.</li>
+  </ul>
+</section>
+</main>
+<footer class="band">
+  <p>Built by Hediyeh Safari. <a href="https://github.com/Hediyeh-Safari/ercot-bess-agent">Code and method</a>. Prices: ERCOT public reports. This site is not affiliated with ERCOT. Chat questions are sent to Anthropic to be answered, so leave out private information.</p>
+</footer>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

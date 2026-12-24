@@ -1,0 +1,8 @@
+{
+  "name": "ercot-bess-agent-chat",
+  "private": true,
+  "type": "module",
+  "scripts": { "deploy": "wrangler deploy", "test": "node --test" },
+  "dependencies": { "@anthropic-ai/sdk": "^1.25.0" },
+  "devDependencies": { "wrangler": "^4.177.0" }
+}
