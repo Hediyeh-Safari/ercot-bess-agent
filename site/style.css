@@ -52,6 +52,7 @@ nav button[aria-pressed=true] { background: var(--mark); color: #161616; font-we
 .bar b { font-weight: 500; font-variant-numeric: tabular-nums; }
 .unit { font-size: 15px; color: var(--soft); margin: 16px 0 -8px; }
 
+[hidden] { display: none !important; }
 .chat { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(20px, 4vw, 56px); }
 form { display: grid; gap: 10px; }
 textarea { width: 100%; resize: vertical; }

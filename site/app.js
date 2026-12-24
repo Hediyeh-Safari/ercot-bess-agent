@@ -64,11 +64,8 @@ function setUpChat() {
   $("contact").href = contact;
   const status = (text) => { $("status").textContent = text; };
   const left = (n) => status(n === 1 ? "1 AI question left." : `${n} AI questions left.`);
-  if (!api) {
-    $("send").disabled = true;
-    status("The AI chat is not open yet. The questions above work now.");
-    return;
-  }
+  if (!api) return;
+  $("chat").hidden = false;
   const messages = {
     limit: "You have used your 3 AI questions. Contact Hediyeh for an access code to ask more.",
     code_used: "This access code has no questions left. Contact Hediyeh for a new one.",

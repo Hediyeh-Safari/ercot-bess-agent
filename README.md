@@ -1,7 +1,7 @@
 # ERCOT BESS agent
 
-Ask in plain language what a battery would have earned in ERCOT. The agent picks the right
-backtest, runs it on real market prices and explains the result with its limits.
+What would a grid battery have earned in Texas? This project answers with backtests on real ERCOT
+prices, on a public page and as tools for an AI agent.
 
 > *"What would a 100 MW, 2-hour battery at HB_WEST have earned in 2026, and how much of that came
 > from a few big days?"*
@@ -13,17 +13,15 @@ question. Nothing to install.
 
 Revenue is calculated by tested tools, not by the language model.
 
-## Two ways to ask
+The page has 50 questions in 8 topics. It is free, has no limit and uses no AI.
 
-| | Ready questions | AI chat |
-|---|---|---|
-| How | Click one of 50 questions in 8 topics | Type in your own words |
-| Limit | None | 3 per visitor, more with an access code from [Hediyeh](https://github.com/Hediyeh-Safari) |
-| Uses AI | No | Yes |
+## The agent
 
-The chat opens once its server is set up: [docs/OPEN_THE_CHAT.md](docs/OPEN_THE_CHAT.md).
+The same backtests are also tools for an AI agent. Connected to Claude, it chooses the tool, runs it
+and explains the result. You can run it on your own computer, see below. The page can also show an AI
+chat with 3 questions per visitor, which is not open now: [docs/OPEN_THE_CHAT.md](docs/OPEN_THE_CHAT.md).
 
-## What it can do
+### Its tools
 
 | Tool | Answers |
 |---|---|
@@ -48,8 +46,7 @@ only, in $/kW-month after wear:
 
 - Revenue after wear fell by more than half from 2024 to 2026.
 - The best 5% of days made 49% of the revenue in 2024 and 32% in 2026.
-- Reacting to every real-time price move earned **less** than a fixed plan in 2024 and 2025. Only
-  gaps above $200/MWh were worth following, and in 2026 even that added almost nothing.
+- Reacting to real-time spikes above $200/MWh added a little in 2024 and almost nothing in 2026.
 
 The one tuned setting (the $200 band) was chosen on 2024 and 2025. 2026 was not used to choose it.
 All hubs and years are in [`docs/results.csv`](docs/results.csv).

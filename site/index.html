@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>ERCOT battery agent</title>
+<title>ERCOT battery revenue</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Ask what a grid battery would have earned in Texas. Answers come from backtests on real ERCOT prices.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap">
@@ -34,10 +34,12 @@
   </div>
 </section>
 
-<section class="band chat" id="chat">
+<section class="band chat" id="chat" hidden>
   <div>
     <h2>Ask in your own words</h2>
     <p>An AI agent reads your question, picks the right data and explains the result. You get <strong>3 AI questions</strong>. The questions above are free and unlimited.</p>
+    <p>The agent decides which hub, year and battery you mean, calls a tool that reads the tested results, and explains them with their limits.</p>
+    <p>Questions are sent to Anthropic to be answered, so leave out private information.</p>
     <p>Need more? <a id="contact">Contact Hediyeh</a> and ask for an access code.</p>
   </div>
   <form id="ask">
@@ -53,11 +55,11 @@
 </section>
 
 <section class="band how">
-  <h2>How the agent works</h2>
+  <h2>How the answers are made</h2>
   <ol>
-    <li><strong>It reads the question.</strong> A language model decides which hub, year and battery you mean.</li>
-    <li><strong>It calls a tool.</strong> The tool returns results from a tested Python backtest. The model is told never to make up a number.</li>
-    <li><strong>It explains.</strong> The answer names the assumptions and what is missing.</li>
+    <li><strong>Real prices.</strong> Day-ahead and real-time prices come from ERCOT's public reports, every 15 minutes since January 2024.</li>
+    <li><strong>A simulated battery.</strong> A tested Python model decides when to charge and sell, within the battery's power, storage and losses.</li>
+    <li><strong>No peeking.</strong> Each decision uses only prices that were known at that moment. Only "perfect foresight" sees the future, to show the upper limit.</li>
   </ol>
   <h2>What to keep in mind</h2>
   <ul>
@@ -69,7 +71,7 @@
 </section>
 </main>
 <footer class="band">
-  <p>Built by Hediyeh Safari. <a href="https://github.com/Hediyeh-Safari/ercot-bess-agent">Code and method</a>. Prices: ERCOT public reports. This site is not affiliated with ERCOT. Chat questions are sent to Anthropic to be answered, so leave out private information.</p>
+  <p>Built by Hediyeh Safari. <a href="https://github.com/Hediyeh-Safari/ercot-bess-agent">Code and method</a>. Prices: ERCOT public reports. This site is not affiliated with ERCOT.</p>
 </footer>
 <script src="config.js"></script>
 <script type="module" src="app.js"></script>
